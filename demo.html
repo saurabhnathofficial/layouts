@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Background */
+        .section-bg {
+            background: linear-gradient(135deg, #ff4c94, #6a5cff);
+            padding: 60px 0;
+            color: white;
+        }
+
+        /* Card */
+        .video-card {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: #000;
+            transition: 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            /* background: linear-gradient(135deg, #0a1a3f, #0d2c6c); */
+
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Thumbnail */
+        .video-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Overlay */
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Play Button */
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-40%, -50%);
+            border-left: 18px solid white;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+
+        /* Aspect Ratio */
+        .video-wrapper {
+            aspect-ratio: 16 / 9;
+            position: relative;
+            height: 100%;
+        }
+
+        /* iframe */
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="section-bg text-center">
+        <div class="container">
+
+            <h1 class="fw-bold mb-3">Real People Real Talk</h1>
+            <p class="mb-5">
+                Hear How Learners Moved From Theory To Hands-On Skills 🚀
+            </p>
+
+            <div class="row g-4">
+
+                <!-- CARD 1 -->
+                <div class="col-md-4">
+                    <div class="video-card" onclick="playVideo(this, 'krbqHCLQc5M')">
+                        <div class="video-wrapper">
+                            <div class="position-absolute top-0 start-0 p-2 text-white small">
+                                Mohit Shrivas | Student
+                            </div>
+                            <img src="https://img.youtube.com/vi/krbqHCLQc5M/maxresdefault.jpg">
+                            <div class="video-overlay"></div>
+                            <div class="play-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-md-4">
+                    <div class="video-card" onclick="playVideo(this, 'krbqHCLQc5M')">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/krbqHCLQc5M/maxresdefault.jpg">
+                            <div class="video-overlay"></div>
+                            <div class="play-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-md-4">
+                    <div class="video-card" onclick="playVideo(this, 'krbqHCLQc5M')">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/krbqHCLQc5M/maxresdefault.jpg">
+                            <div class="video-overlay"></div>
+                            <div class="play-btn"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- CARD 1 -->
+                <div class="col-md-4">
+                    <div class="video-card" onclick="playVideo(this, 'krbqHCLQc5M')">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/krbqHCLQc5M/maxresdefault.jpg">
+                            <div class="video-overlay"></div>
+                            <div class="play-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-md-4">
+                    <div class="video-card" onclick="playVideo(this, 'krbqHCLQc5M')">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/krbqHCLQc5M/maxresdefault.jpg">
+                            <div class="video-overlay"></div>
+                            <div class="play-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-md-4">
+                    <div class="video-card" onclick="playVideo(this, 'krbqHCLQc5M')">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/krbqHCLQc5M/maxresdefault.jpg">
+                            <div class="video-overlay"></div>
+                            <div class="play-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function playVideo(card, videoId) {
+            card.innerHTML = `
+    <div class="video-wrapper">
+      <iframe 
+        src="https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+  `;
+        }
+    </script>
+
+</body>
+
+</html>
